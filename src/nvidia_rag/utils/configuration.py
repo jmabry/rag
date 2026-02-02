@@ -326,6 +326,11 @@ class NvIngestConfig(_ConfigBase):
         env="APP_NVINGEST_CAPTIONENDPOINTURL",
         description="API endpoint for caption generation service",
     )
+    caption_max_tokens: int = Field(
+        default=4096,
+        env="APP_NVINGEST_CAPTIONMAXTOKENS",
+        description="Maximum number of tokens to generate for image captions",
+    )
 
     @field_validator("caption_endpoint_url", mode="before")
     @classmethod

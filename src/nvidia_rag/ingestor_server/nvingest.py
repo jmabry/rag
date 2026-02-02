@@ -176,8 +176,8 @@ def get_nv_ingest_ingestor(
         image_captioning_prompt_str = prompts.get("image_captioning_prompt").get("human")
         reasoning = prompts.get("image_captioning_prompt").get("system") == "/think"
         logger.info(
-            f"Enabling captioning task. Captioning Endpoint URL: {config.nv_ingest.caption_endpoint_url}, Captioning Model Name: {config.nv_ingest.caption_model_name}"
-            f"Reasoning: {reasoning}, Image Captioning Prompt: {image_captioning_prompt_str[:20]}..."
+            f"Enabling captioning task. Captioning Endpoint URL: {config.nv_ingest.caption_endpoint_url}, Captioning Model Name: {config.nv_ingest.caption_model_name}, "
+            f"Max Tokens: {config.nv_ingest.caption_max_tokens}, Reasoning: {reasoning}, Image Captioning Prompt: {image_captioning_prompt_str[:20]}..."
         )
         ingestor = ingestor.caption(
             api_key=config.vlm.get_api_key(),
@@ -185,6 +185,7 @@ def get_nv_ingest_ingestor(
             model_name=config.nv_ingest.caption_model_name,
             prompt=image_captioning_prompt_str,
             reasoning=reasoning,
+            max_tokens=config.nv_ingest.caption_max_tokens,
         )
 
     # Add Embedding task (only when VDB operations are enabled)

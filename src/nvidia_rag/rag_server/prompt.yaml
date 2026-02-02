@@ -494,4 +494,20 @@ image_captioning_prompt:
     /no_think
 
   human: |
-    Describe this image in detail, including the main subjects, their actions, the setting, and any notable objects or features.
+    Analyze this image comprehensively and extract all meaningful information. Your analysis should include:
+
+    1. **Content Type & Context**: Identify what this image represents (graph, chart, plot, engineering drawing, technical diagram, schematic, etc.) and its overall purpose or subject matter.
+
+    2. **Visual Elements**: If it contains graphs, charts, or plots, describe the type of visualization, axis labels, scales, units, data trends, key values, and any significant patterns or relationships shown. If it contains engineering drawings or technical diagrams, describe the components, dimensions, specifications, symbols, annotations, callouts, and relationships between elements.
+
+    3. **Text & Metadata**: Capture all visible text including titles, headings, captions, labels, legends, and numerical values. Pay special attention to metadata that establishes provenance and lineage such as:
+       - Document identifiers, version numbers, or revision codes
+       - Dates, timestamps, or time ranges
+       - Author names, organization names, or source references
+       - Project names, part numbers, or specification identifiers
+       - Units of measurement, coordinate systems, or reference frames
+       - Any notes about data sources, measurement methods, or experimental conditions
+
+    4. **Contextual Information**: Extract any contextual details that help understand the image's origin, purpose, or significance within a larger document or dataset. Include cross-references to other figures, sections, or external sources if present.
+
+    Provide a thorough, technically accurate description that preserves all information necessary for understanding and tracing the data or design back to its source.
